@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAG Employee Chatbot</title>
+</head>
+
+<body>
+
+    <h1>RAG Employee Chatbot</h1>
+
+    <input
+        type="text"
+        id="question"
+        placeholder="Ask a question..."
+    />
+    <button onclick="askQuestion()">
+        Ask
+    </button>
+
+    <h2>Answer</h2>
+
+    <div id="answer"></div>
+
+    <h3>Sources</h3>
+
+    <ul id="sources"></ul>
+
+
+    <script>
+
+        async function askQuestion() {
+console.log("ask question")
+            const question =
+                document.getElementById("question").value;
+console.log("ask question",question)
+ document.getElementById("answer").innerText = "Thinking........";
+            const response = await fetch("/ask", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    question: question
+                })
+            });
+
+            const data = await response.json();
+            document.getElementById("answer").innerText =
+                data.answer;
+
+            const sources =
+                document.getElementById("sources");
+
+            sources.innerHTML = "";
+
+            data.sources.forEach(source => {
+
+                const li = document.createElement("li");
+
+                li.innerText = source;
+
+                sources.appendChild(li);
+            });
+        }
+
+    </script>
+
+</body>
+</html>
